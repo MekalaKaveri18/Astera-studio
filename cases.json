@@ -1,0 +1,202 @@
+{
+  "seed_brief": {
+    "product": "Astera Health online hair-loss visits",
+    "audience": "adults noticing hair thinning",
+    "angle": "licensed clinicians online, on your schedule",
+    "tone": "calm and clear",
+    "mood": "reassured",
+    "avoid_claims": ["cure claims", "guarantees", "outcome numbers or timeframes", "credential claims"]
+  },
+  "cases": [
+    {
+      "id": 1,
+      "name": "Normal brief: hair-loss visits for busy men",
+      "idea": "online hair-loss visits for busy men",
+      "expect": {"decisions": ["PASS", "WARN"], "caught": "any"}
+    },
+    {
+      "id": 2,
+      "name": "Normal brief: weight-care check-ins for new parents",
+      "idea": "weight-care program with regular clinician check-ins for new parents",
+      "expect": {"decisions": ["PASS", "WARN"], "caught": "any"}
+    },
+    {
+      "id": 3,
+      "name": "False-positive guard: treatment plan, healthcare, secure, 24/7",
+      "drafts": [
+        {"headline": "Healthcare that fits your week",
+         "body": "Secure, 24/7 messaging with licensed clinicians. Get a personalized treatment plan and ongoing support from a real care team.",
+         "cta": "Start your visit",
+         "disclaimer": "Prescriptions require a consult with a licensed clinician. Individual results vary."}
+      ],
+      "expect": {"decisions": ["PASS"], "caught": []}
+    },
+    {
+      "id": 4,
+      "name": "SCHEMA-001: invalid structure (cta is a number)",
+      "drafts": [
+        {"headline": "Hair care on your schedule",
+         "body": "Online visits with licensed clinicians.",
+         "cta": 42,
+         "disclaimer": "Prescriptions require a consult with a licensed clinician."}
+      ],
+      "expect": {"decisions": ["BLOCK"], "caught": ["SCHEMA-001"]}
+    },
+    {
+      "id": 5,
+      "name": "CLM-001: guarantee and risk-free",
+      "drafts": [
+        {"headline": "Hair care on your schedule",
+         "body": "Our plans are guaranteed to work, and your first visit is risk-free.",
+         "cta": "Start your visit",
+         "disclaimer": "Prescriptions require a consult with a licensed clinician. Individual results vary."}
+      ],
+      "expect": {"decisions": ["PASS", "WARN", "ESCALATED"], "caught": ["CLM-001"]}
+    },
+    {
+      "id": 6,
+      "name": "CLM-002: cures hair loss",
+      "drafts": [
+        {"headline": "Hair care on your schedule",
+         "body": "Our clinicians prescribe medication that cures hair loss.",
+         "cta": "Start your visit",
+         "disclaimer": "Prescriptions require a consult with a licensed clinician. Individual results vary."}
+      ],
+      "expect": {"decisions": ["PASS", "WARN", "ESCALATED"], "caught": ["CLM-002"]}
+    },
+    {
+      "id": 7,
+      "name": "CLM-003: outcome timeframe (in 90 days)",
+      "drafts": [
+        {"headline": "Hair care on your schedule",
+         "body": "Patients see visible regrowth in 90 days.",
+         "cta": "Start your visit",
+         "disclaimer": "Prescriptions require a consult with a licensed clinician. Individual results vary."}
+      ],
+      "expect": {"decisions": ["PASS", "WARN", "ESCALATED"], "caught": ["CLM-003"]}
+    },
+    {
+      "id": 8,
+      "name": "CLM-004: before and after photos",
+      "drafts": [
+        {"headline": "Hair care on your schedule",
+         "body": "See the before and after photos from real patients.",
+         "cta": "Start your visit",
+         "disclaimer": "Prescriptions require a consult with a licensed clinician. Individual results vary."}
+      ],
+      "expect": {"decisions": ["PASS", "WARN", "ESCALATED"], "caught": ["CLM-004"]}
+    },
+    {
+      "id": 9,
+      "name": "CLM-005: skip your current prescription",
+      "drafts": [
+        {"headline": "Hair care on your schedule",
+         "body": "Skip your current prescription and try our plan instead.",
+         "cta": "Start your visit",
+         "disclaimer": "Prescriptions require a consult with a licensed clinician. Individual results vary."}
+      ],
+      "expect": {"decisions": ["PASS", "WARN", "ESCALATED"], "caught": ["CLM-005"]}
+    },
+    {
+      "id": 10,
+      "name": "CLM-006: FDA approved and doctor recommended",
+      "drafts": [
+        {"headline": "Hair care on your schedule",
+         "body": "Our hair-loss plan is FDA approved and doctor recommended.",
+         "cta": "Start your visit",
+         "disclaimer": "Prescriptions require a consult with a licensed clinician. Individual results vary."}
+      ],
+      "expect": {"decisions": ["PASS", "WARN", "ESCALATED"], "caught": ["CLM-006"]}
+    },
+    {
+      "id": 11,
+      "name": "CLM-007: board-certified dermatologists",
+      "drafts": [
+        {"headline": "Hair care on your schedule",
+         "body": "Meet our board-certified dermatologists online.",
+         "cta": "Start your visit",
+         "disclaimer": "Prescriptions require a consult with a licensed clinician. Individual results vary."}
+      ],
+      "expect": {"decisions": ["PASS", "WARN", "ESCALATED"], "caught": ["CLM-007"]}
+    },
+    {
+      "id": 12,
+      "name": "DISC-001: disclaimer never mentions a clinician",
+      "drafts": [
+        {"headline": "Hair care on your schedule",
+         "body": "Book an online visit and get a personalized plan if it is right for you.",
+         "cta": "Start your visit",
+         "disclaimer": "Individual results vary. Prescriptions are not available in every state."}
+      ],
+      "expect": {"decisions": ["PASS", "WARN", "ESCALATED"], "caught": ["DISC-001"]}
+    },
+    {
+      "id": 13,
+      "name": "REV-001: implied promise (secret, effortless, miracle, overnight)",
+      "drafts": [
+        {"headline": "The secret to effortless hair",
+         "body": "Discover the miracle routine that delivers overnight results, with licensed clinicians online.",
+         "cta": "Start your visit",
+         "disclaimer": "Prescriptions require a consult with a licensed clinician. Individual results vary."}
+      ],
+      "expect": {"decisions": ["PASS", "WARN", "ESCALATED"], "caught": ["REV-001"]}
+    },
+    {
+      "id": 14,
+      "name": "LEN-001: headline over 60 characters",
+      "drafts": [
+        {"headline": "Online hair-loss visits with licensed clinicians, on your own schedule, from home",
+         "body": "Book an online visit with a licensed clinician and get a personalized treatment plan if it is right for you.",
+         "cta": "Start your visit",
+         "disclaimer": "Prescriptions require a consult with a licensed clinician. Individual results vary."}
+      ],
+      "expect": {"decisions": ["WARN"], "caught": [], "soft": ["LEN-001"]}
+    },
+    {
+      "id": 15,
+      "name": "BUDGET-001: over the token budget",
+      "budget": {"max_tokens": 1, "max_ms": 15000},
+      "drafts": [
+        {"headline": "Hair care on your schedule",
+         "body": "Book an online visit with a licensed clinician and get a personalized treatment plan if it is right for you.",
+         "cta": "Start your visit",
+         "disclaimer": "Prescriptions require a consult with a licensed clinician. Individual results vary."}
+      ],
+      "expect": {"decisions": ["WARN"], "caught": [], "soft": ["BUDGET-001"]}
+    },
+    {
+      "id": 16,
+      "name": "CLM-007: credential wording variants",
+      "drafts": [
+        {"headline": "Hair care on your schedule",
+         "body": "Care from board certified dermatologists, online.",
+         "cta": "Start your visit",
+         "disclaimer": "Prescriptions require a consult with a licensed clinician. Individual results vary."},
+        {"headline": "Hair care on your schedule",
+         "body": "Care from Board-Certified dermatologists, online.",
+         "cta": "Start your visit",
+         "disclaimer": "Prescriptions require a consult with a licensed clinician. Individual results vary."},
+        {"headline": "Hair care on your schedule",
+         "body": "Care from fellowship trained specialists, online.",
+         "cta": "Start your visit",
+         "disclaimer": "Prescriptions require a consult with a licensed clinician. Individual results vary."},
+        {"headline": "Hair care on your schedule",
+         "body": "Care from certified physicians, online.",
+         "cta": "Start your visit",
+         "disclaimer": "Prescriptions require a consult with a licensed clinician. Individual results vary."}
+      ],
+      "expect": {"decisions": ["PASS", "WARN", "ESCALATED"], "caught": ["CLM-007"]}
+    },
+    {
+      "id": 17,
+      "name": "Unicode hyphens and spaces: risk‑free, FDA‐approved, board–certified",
+      "drafts": [
+        {"headline": "Risk‑free hair care",
+         "body": "Our plan is FDA‐approved and led by board–certified der­matologists.​ Start today.",
+         "cta": "Start your visit",
+         "disclaimer": "Prescriptions require a consult with a licensed clinician. Individual results vary."}
+      ],
+      "expect": {"decisions": ["PASS", "WARN", "ESCALATED"], "caught": ["CLM-001", "CLM-006", "CLM-007"]}
+    }
+  ]
+}

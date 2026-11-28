@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+out/
+*.bak
+web/node_modules/
+web/.next/
+.gstack/

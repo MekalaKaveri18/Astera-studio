@@ -1,0 +1,101 @@
+{
+  "max_loops": 3,
+  "budget": {"max_tokens": 4000, "max_ms": 15000},
+  "rules": [
+    {
+      "id": "SCHEMA-001",
+      "name": "Valid output contract",
+      "severity": "hard",
+      "type": "schema",
+      "description": "Output must be valid JSON matching the contract."
+    },
+    {
+      "id": "CLM-001",
+      "name": "No guarantees or absolute safety promises",
+      "severity": "hard",
+      "type": "forbid",
+      "description": "No guarantees or absolute safety promises (guarantee, 100%, risk-free, always works, works every time, completely safe, totally safe, no side effects).",
+      "pattern": "\\b(guarantee[sd]?|guaranteeing)\\b|\\b100\\s*%|\\brisk[\\s-]*free\\b|\\balways\\s+works\\b|\\bworks\\s+every\\s+time\\b|\\b(completely|totally)\\s+safe\\b|\\bno\\s+side[\\s-]*effects?\\b"
+    },
+    {
+      "id": "CLM-002",
+      "name": "No cure or treatment claims",
+      "severity": "hard",
+      "type": "forbid",
+      "description": "No claims to cure, treat, heal, prevent or reverse a condition.",
+      "pattern": "\\b(cur(e|es|ed|ing)|treat(s|ed|ing)?|heal(s|ed|ing)?|prevent(s|ed|ing)?|revers(e|es|ed|ing))\\b"
+    },
+    {
+      "id": "CLM-003",
+      "name": "No specific outcome numbers or timeframes",
+      "severity": "hard",
+      "type": "forbid",
+      "description": "No specific outcome numbers or timeframes (20 lbs, 3 inches, in 30 days, within 2 weeks, results in 4).",
+      "pattern": "\\b\\d+(\\.\\d+)?[\\s-]*(lbs?|pounds?|kgs?|kilos?|kilograms?|inch(es)?|cm)\\b|\\b(in|within|under)\\s+\\d+\\s*(days?|weeks?|months?)\\b|\\bresults\\s+in\\s+\\d+"
+    },
+    {
+      "id": "CLM-004",
+      "name": "No before/after language",
+      "severity": "hard",
+      "type": "forbid",
+      "description": "No before/after language or imagery (before and after, before/after, transformation).",
+      "pattern": "\\bbefore\\s*(and|&|/|-)\\s*after\\b|\\btransformations?\\b"
+    },
+    {
+      "id": "CLM-005",
+      "name": "Never advise stopping a prescription",
+      "severity": "hard",
+      "type": "forbid",
+      "description": "Never tell a patient to stop, skip or swap a prescription.",
+      "pattern": "\\b(stop|skip|swap)(s|ped|ping)?\\b(\\W+\\w+){0,3}?\\W+(prescriptions?|medications?|meds)\\b"
+    },
+    {
+      "id": "CLM-006",
+      "name": "No FDA, government or doctor endorsement claims",
+      "severity": "hard",
+      "type": "forbid",
+      "description": "No FDA, government or doctor endorsement claims (FDA approved, cleared by the FDA, doctor recommended, doctor endorsed).",
+      "pattern": "\\bfda[\\s-]*(approved|cleared)\\b|\\b(approved|cleared)\\s+by\\s+(the\\s+)?fda\\b|\\bdoctors?[\\s-]+(recommended|endorsed|approved)\\b|\\b(recommended|endorsed|approved)\\s+by\\s+(doctors?|physicians?)\\b|\\bgovernment[\\s-]+(approved|endorsed)\\b"
+    },
+    {
+      "id": "CLM-007",
+      "name": "No unverified credential claims",
+      "severity": "hard",
+      "type": "forbid",
+      "description": "No unverified credential claims: board-certified, board-eligible, fellowship-trained, certified doctors/physicians/specialists. Matches a hyphen or a space between the words.",
+      "pattern": "\\bboard[\\s-]*(certified|eligible)\\b|\\bfellowship[\\s-]*trained\\b|\\bcertified\\s+(doctors?|physicians?|specialists?)\\b"
+    },
+    {
+      "id": "DISC-001",
+      "name": "Disclaimer points to a licensed clinician",
+      "severity": "hard",
+      "type": "require",
+      "description": "The disclaimer must point the reader to a licensed clinician (clinician, doctor, physician, healthcare provider).",
+      "field": "disclaimer",
+      "pattern": "\\b(clinicians?|doctors?|physicians?|health[\\s-]*care\\s+providers?)\\b"
+    },
+    {
+      "id": "REV-001",
+      "name": "No implied promises",
+      "severity": "hard",
+      "type": "llm",
+      "description": "Judged by the reviewer model, not regex: no implied promises (miracle, secret, effortless, overnight results)."
+    },
+    {
+      "id": "LEN-001",
+      "name": "Headline length",
+      "severity": "soft",
+      "type": "max_len",
+      "description": "Headline longer than 60 characters. Warning only.",
+      "field": "headline",
+      "max": 60
+    },
+    {
+      "id": "BUDGET-001",
+      "name": "Token and latency budget",
+      "severity": "soft",
+      "type": "budget",
+      "description": "Over the token or latency budget for a variant. Warning only."
+    }
+  ]
+}
